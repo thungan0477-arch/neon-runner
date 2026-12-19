@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080d25"><meta name="description" content="NEON RUNNER - Đua tốc độ trong thành phố tương lai cùng bạn bè.">
+<title>NEON RUNNER — Multiplayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header><div class="brand"><span class="bolt">✦</span><div><b>NEON RUNNER</b><small>FUTURE RACE // ONLINE</small></div></div><div class="online"><i></i> SERVER ONLINE</div></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">MULTIPLAYER ARCADE EXPERIENCE</div>
+      <h1>RUN THE<br><em>FUTURE.</em></h1>
+      <p>Tạo phòng, mời bạn bè và cùng chinh phục đường đua neon.</p>
+      <div class="hero-tags"><span>✦ 3D-INSPIRED</span><span>⚡ REAL-TIME</span><span>📱 CROSS-DEVICE</span></div>
+    </section>
+    <section id="lobby" class="panel">
+      <div class="panel-head"><div><small>GET IN THE GAME</small><h2>Sẵn sàng xuất phát?</h2></div><div class="orb">NR</div></div>
+      <label for="nickname">TÊN NGƯỜI CHƠI</label><input id="nickname" maxlength="18" placeholder="Nhập nickname của bạn" value="Runner">
+      <div class="actions"><button id="create" class="primary">＋ TẠO PHÒNG MỚI</button><div class="join"><input id="roomCode" maxlength="6" placeholder="MÃ PHÒNG"><button id="join" class="secondary">THAM GIA</button></div></div>
+      <p class="hint">Người tạo phòng sẽ là chủ phòng và có quyền bắt đầu cuộc đua.</p>
+    </section>
+    <section id="room" class="panel hidden">
+      <div class="room-top"><div><small>YOUR RACE ROOM</small><h2>Phòng <span id="code">------</span></h2></div><button id="copy" class="secondary">↗ CHIA SẺ</button></div>
+      <div class="share-url" id="shareUrl"></div>
+      <div class="players-head"><b>NGƯỜI CHƠI</b><span id="playerCount">0 người</span></div>
+      <div id="players" class="players"></div>
+      <div class="room-actions"><button id="ready" class="secondary">✓ SẴN SÀNG</button><button id="start" class="primary hidden">BẮT ĐẦU ĐUA →</button><button id="leave" class="ghost">RỜI PHÒNG</button></div>
+      <p id="roomHint" class="hint">Chia sẻ mã phòng cho bạn bè để họ tham gia.</p>
+    </section>
+    <section id="race" class="panel hidden">
+      <div class="race-head"><div><small>LIVE RACE</small><h2>Đường đua neon</h2></div><div class="race-time" id="raceState">READY</div></div>
+      <canvas id="track" aria-label="Đường đua trực tuyến"></canvas>
+      <div class="race-stats"><div><small>QUÃNG ĐƯỜNG</small><b id="distance">0 m</b></div><div><small>ĐIỂM</small><b id="score">0</b></div><div><small>XU</small><b id="coins">0</b></div></div>
+      <div class="controls"><button data-move="left">←<small>TRÁI</small></button><button data-move="jump">↑<small>NHẢY</small></button><button data-move="slide">↓<small>TRƯỢT</small></button><button data-move="right">→<small>PHẢI</small></button></div>
+      <p class="hint">Máy tính: phím ← → ↑ ↓ hoặc WASD · Điện thoại: vuốt màn hình hoặc chạm nút.</p>
+      <div id="leaderboard" class="leaderboard"></div>
+    </section>
+    <div id="toast" role="status"></div>
+  </main>
+  <footer>NEON RUNNER © 2026 <span>BUILT FOR THE NEXT GENERATION</span></footer>
+</div>
+<script src="/socket.io/socket.io.js"></script><script src="game.js"></script>
+</body></html>
